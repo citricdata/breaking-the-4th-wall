@@ -40,7 +40,7 @@ widthDisplay.addEventListener('change', async () => {
 });
 
 // update text
-textInput.addEventListener('change', async () => {
+textInput.addEventListener('input', async () => {
     // future: way to minimize text / autofit based on font size inside?
     // additional button, maybe
     if (textInput.value !== "") {
