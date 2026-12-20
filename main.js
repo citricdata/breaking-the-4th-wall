@@ -3,6 +3,7 @@ let heightSlider = document.getElementById("height-slider");
 let heightDisplay = document.getElementById("height-display");
 let widthSlider = document.getElementById("width-slider");
 let widthDisplay = document.getElementById("width-display");
+let textInput = document.getElementById("text-input");
 
 // if there is a change in slider, update display & button
 heightSlider.addEventListener('input', async () => {
@@ -19,7 +20,7 @@ heightDisplay.addEventListener('change', async () => {
     let height = heightDisplay.value; // newly sanitized value in widthDisplay to update others
     heightSlider.value = height;
     button.style.height = `${height}px`;
-})
+});
 
 // button width
 widthSlider.addEventListener('input', async () => {
@@ -36,4 +37,16 @@ widthDisplay.addEventListener('change', async () => {
     let width = widthDisplay.value;
     widthSlider.value = width;
     button.style.width = `${width}px`;    
-})
+});
+
+// update text
+textInput.addEventListener('change', async () => {
+    // future: way to minimize text / autofit based on font size inside?
+    // additional button, maybe
+    if (textInput.value !== "") {
+        button.textContent = textInput.value;
+    } else {
+        // avoid null, revert to base value
+        button.textContent = "Click Me!";
+    }    
+});
