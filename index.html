@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang = "en-US">
+<head>
+    <meta charset = "utf-8"/>
+    <meta name = "viewpoint" content = "width=device-width"/>
+    <title>4th wall broken?</title>
+    <link href = "style.css" rel = "stylesheet">
+</head>
+
+<body>
+    <div class = "top">
+        <!-- option to do button or label (will add in the future) for now it's a useless button button -->
+        <button class = "choice" id = "but">Button</button>
+        <!-- <button class = "choice" id = "label">Label</button> -->
+    </div>
+
+    <div class = "canvas">
+        <!-- let's start with the button portion -->
+        <button id = "button">Click Me!</button>
+    </div>
+
+    <div class = "options">
+        <h1 id = "options-label">Options</h1>
+
+        <!-- button height -->
+        <label class = "label">Button Height</label>
+        <input type = "range" id = "height-slider" name = "height" min = "20" max = "100" value = "20" step = "1">
+        <span class = "display" id = "height-display">20</span> <!-- set initial value -->
+
+        <!-- button width -->
+        <label class = "label">Button Width</label>
+        <input type = "range" id = "width-slider" name = "width" min = "75" max = "1000" value = "75" step = "1">
+        <span class = "display" id = "width-display">75</span>
+
+
+
+
+
+
+    </div>
+<script src = "main.js"></script>
+</body>
+</html>
