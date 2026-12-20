@@ -8,7 +8,7 @@ let textInput = document.getElementById("text-input");
 // if there is a change in slider, update display & button
 heightSlider.addEventListener('input', async () => {
     const height = Number(heightSlider.value);
-    heightDisplay.textContent = height;
+    heightDisplay.value = height;
     button.style.height = `${height}px`;
 });
 // take input from height instead
