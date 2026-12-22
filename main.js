@@ -67,7 +67,7 @@ function resizeText() {
     const maxFont = 200;    // largest
 
     // garuntee that it's single line
-    button.style.whiteSpace = "nowrap";
+    button.style.whiteSpace = "wrap";
 
     // we have to account for the padding, as it shrinks up any usable space
     const style = getComputedStyle(button); // all final property values
