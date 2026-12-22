@@ -14,7 +14,7 @@ heightSlider.addEventListener('input', async () => {
     const height = Number(heightSlider.value);
     heightDisplay.value = height;
     button.style.height = `${height}px`;
-    resizeText();
+    resizeText(); // adding this to every function
 });
 // take input from height instead
 heightDisplay.addEventListener('change', async () => {
