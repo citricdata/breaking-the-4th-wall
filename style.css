@@ -73,7 +73,7 @@
     --x-offset: 0px;
     --y-offset: 0px;
     --blur-radius: 0px;
-    --color: red;
+    --color: black;
 
     box-shadow: var(--x-offset) var(--y-offset) var(--blur-radius) var(--color);
 }

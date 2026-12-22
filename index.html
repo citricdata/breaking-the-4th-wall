@@ -68,12 +68,31 @@
                 <input class = "display" id = "shadow-x-offset-display" name = "shadow-x-offset-display" type = "number" placeholder = "###" value = "0">
             </div>
 
+            <!-- offset in the y direction -->
             <div class = "shadow-y-offset">
                 <label class = "label">Y Offset:</label>
                 <input type = "range" id = "shadow-y-offset-slider" name = "shadow-y-offset-slider" min = "-20" max = "20" value = "0" step = "1">
                 <input class = "display" id = "shadow-y-offset-display" name = "shadow-y-offset-display" type = "number" placeholder = "###" value = "0">
             </div>
+
+            <!-- shadow blur / radius thing -->
+            <div class = "shadow-blur-radius">
+                <label class = "label">Blur Radius:</label>
+                <!-- note: there is no real maximum for blur radius, let's cap at 50 -->
+                <input type = "range" id = "shadow-blur-radius-slider" name = "shadow-blur-radius-slider" min = "0" max = "50" value = "0" step = "1">
+                <input class = "display" id = "shadow-blur-radius-display" name = "shadow-blur-radius-display" type = "number" placeholder = "###" value = "0">
+            </div>
+
+            <!-- shadow color: using the native html color picker -->
+            <div class = "shadow-color">
+                <label class = "label">Shadow Color:</label>
+                <!-- color in hex -->
+                <input type = "color" id = "shadow-color" name = "shadow-color" value = "#000000">
+            </div>
         </div>
+
+        <!-- text shadow is an option? we should add that too cuz why not -->
+
 
     </div>
 <script src = "main.js"></script>

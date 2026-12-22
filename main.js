@@ -1,4 +1,4 @@
-let button = document.getElementById("button");
+let button = document.getElementById("button"); // the holy button
 let heightSlider = document.getElementById("height-slider");
 let heightDisplay = document.getElementById("height-display");
 let widthSlider = document.getElementById("width-slider");
@@ -112,6 +112,9 @@ let shadowXOffsetSlider = document.getElementById("shadow-x-offset-slider");
 let shadowXOffsetDisplay = document.getElementById("shadow-x-offset-display");
 let shadowYOffsetSlider = document.getElementById("shadow-y-offset-slider");
 let shadowYOffsetDisplay = document.getElementById("shadow-y-offset-display");
+let shadowBlurRadiusSlider = document.getElementById("shadow-blur-radius-slider");
+let shadowBlurRadiusDisplay = document.getElementById("shadow-blur-radius-display");
+let shadowColorPicker = document.getElementById("shadow-color");
 
 // sync the intiial state
 button.classList.toggle("shadow-off", !shadowCheckbox.checked);
@@ -139,7 +142,7 @@ shadowXOffsetDisplay.addEventListener('change', () => {
     // update slider & shadow
     shadowXOffsetSlider.value = val;
     setShadowVars("--x-offset", `${val}px`);
-})
+});
 
 // shadow y offset
 // note: it is different. y offset is positive in the down direction. let's reverse, multiply by -1.
@@ -150,7 +153,7 @@ shadowYOffsetSlider.addEventListener('input', () => {
     shadowYOffsetDisplay.value = val;
     // mult by -1 for real change
     setShadowVars("--y-offset", `${val * -1}px`);
-})
+});
 shadowYOffsetDisplay.addEventListener('change', () => {
     const rawVal = Number(shadowYOffsetDisplay.value);
     // establish bounds
@@ -160,4 +163,30 @@ shadowYOffsetDisplay.addEventListener('change', () => {
     // update
     shadowYOffsetSlider.value = val;
     setShadowVars("--y-offset", `${val * -1}px`);
-})
+});
+
+// shadow blur radius
+shadowBlurRadiusSlider.addEventListener('input', () => {
+    const val = Number(shadowBlurRadiusSlider.value);
+    shadowBlurRadiusDisplay.value = val;
+    setShadowVars("--blur-radius", `${val}px`);
+});
+shadowBlurRadiusDisplay.addEventListener('change', () => {
+    const rawVal = Number(shadowBlurRadiusDisplay.value);
+    if (rawVal > Number(shadowBlurRadiusSlider.max)) shadowBlurRadiusDisplay.value = Number(shadowBlurRadiusSlider.max);
+    if (rawVal < Number(shadowBlurRadiusSlider.min)) shadowBlurRadiusDisplay.value = Number(shadowBlurRadiusSlider.min);
+    const val = Number(shadowBlurRadiusDisplay.value);
+    // update
+    shadowBlurRadiusSlider.value = val;
+    setShadowVars("--blur-radius", `#${val}px`);
+});
+
+// shadow color: using the html native color picker
+// input is live, change isn't
+shadowColorPicker.addEventListener('input', () => {
+    // change the shadow
+    setShadowVars("--color", shadowColorPicker.value);
+});
+
+
+// note: need to add a clicking feature so that the button appears to move down, but only when shadow is on...
