@@ -38,6 +38,25 @@
     height: 60vh;
 }
 
+/* the header, remove some of the margins under it */
+
+.options-header {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* the label saying "Options"*/
+#options-label {
+    margin-bottom: 0px;
+    margin-top: 0px;
+}
+
+/* reset button */
+#reset-button {
+    align-self: center;
+    height: auto;
+}
+
 /* all options related stuff */
 /* options: parent class */
 .options {
@@ -49,11 +68,7 @@
     gap: 20px;
 }
 
-/* the header, remove some of the margins under it */
-#options-label {
-    margin-bottom: 10px;
-    margin-top: 0px;
-}
+
 
 /* each column */
 .column, .shadow-options {

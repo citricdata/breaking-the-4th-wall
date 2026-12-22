@@ -215,6 +215,7 @@ borderWidthSlider.addEventListener("input", () => {
     // update
     borderWidthDisplay.value = val;
     button.style.borderWidth = `${val}px`;
+    resizeText();
 });
 borderWidthDisplay.addEventListener("change", () => {
     const rawVal = Number(borderWidthDisplay.value);
@@ -224,6 +225,7 @@ borderWidthDisplay.addEventListener("change", () => {
     const val = Number(borderWidthDisplay.value);
     borderWidthSlider.value = val;
     button.style.borderWidth = `${val}px`;
+    resizeText();
 });
 
 // border roundness (border radius)
@@ -232,6 +234,7 @@ borderRadiusSlider.addEventListener('input', () => {
     // update
     borderRadiusDisplay.value = val;
     button.style.borderRadius = `${val}px`;
+    resizeText();
 });
 borderRadiusDisplay.addEventListener('change', () => {
     const rawVal = Number(borderRadiusDisplay.value);
@@ -241,4 +244,44 @@ borderRadiusDisplay.addEventListener('change', () => {
     const val = Number(borderRadiusDisplay.value);
     borderRadiusSlider.value = val;
     button.style.borderRadius = `${val}px`;
+    resizeText();
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* RESET BUTTON FUNCTIONALITY */
+let resetButton = document.getElementById("reset-button");
+
+resetButton.addEventListener('click', () => {
+    // reset the controls to waht's written in html
+    document.querySelectorAll(".options input").forEach(input => {
+        if (input.type === "checkbox") {
+            input.checked = input.defaultChecked;
+        } else {
+            input.value = input.defaultValue;
+        }
+    });
+
+    // reset the actual button
+    button.removeAttribute("style"); // removes everything that we set in js. css base is untouched.
+    button.textContent = "Click Me!"; // not set in css, so we have to bring it back
+    button.classList.toggle("shadow-off", !shadowCheckbox.checked);
+
+    resizeText();
+
 });
