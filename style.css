@@ -61,3 +61,24 @@
     width: 15px;
     height: 15px;
 }
+
+/* here's what I'm thinking:
+    variables for first four elements of shadow
+    allows us to call from js.
+    1. make the variables in css
+    2. use them to make changes to box-shadow (boxShadow) in js
+    four parts of the thing: x, y, radius, color
+*/
+#button {
+    --x-offset: 0px;
+    --y-offset: 4px;
+    --blur-radius: 0px;
+    --color: red;
+
+    box-shadow: var(--x-offset) var(--y-offset) var(--blur-radius) var(--color);
+}
+
+/* ohhh there's a toggle off feature thing */
+#button.shadow-off {
+    box-shadow: none;
+}

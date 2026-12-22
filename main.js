@@ -104,3 +104,37 @@ function resizeText() {
 
     button.style.fontSize = `${low}px`;
 }
+
+
+// shadow functionalities all variables
+let shadowCheckbox = document.getElementById("shadow-checkbox");
+let shadowXOffsetSlider = document.getElementById("shadow-x-offset-slider");
+let shadowXOffsetDisplay = document.getElementById("shadow-x-offset-display");
+
+// sync the intiial state
+button.classList.toggle("shadow-off", !shadowCheckbox.checked);
+// event listener
+shadowCheckbox.addEventListener('change', () => {
+    button.classList.toggle("shadow-off", !shadowCheckbox.checked);
+});
+// future controls function
+function setShadowVars(name, value) {
+    button.style.setProperty(name, value);
+}
+
+// shadow x offset
+shadowXOffsetSlider.addEventListener('input', () => {
+    const val = Number(shadowXOffsetSlider.value);
+    // update the display and shadow
+    shadowXOffsetDisplay.value = val;
+    setShadowVars("--x-offset", `${val}px`);
+});
+shadowXOffsetDisplay.addEventListener('change', () => {
+    const rawVal = Number(shadowXOffsetDisplay.value);
+    if (rawVal > Number(shadowXOffsetSlider.max)) shadowXOffsetDisplay.value = Number(shadowXOffsetSlider.max);
+    if (rawVal < Number(shadowXOffsetSlider.min)) shadowXOffsetDisplay.value = Number(shadowXOffsetSlider.min);
+    const val = Number(shadowXOffsetDisplay.value);
+    // update slider & shadow
+    shadowXOffsetSlider.value = val;
+    setShadowVars("--x-offset", `${val}px`);
+})
