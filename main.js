@@ -110,6 +110,8 @@ function resizeText() {
 let shadowCheckbox = document.getElementById("shadow-checkbox");
 let shadowXOffsetSlider = document.getElementById("shadow-x-offset-slider");
 let shadowXOffsetDisplay = document.getElementById("shadow-x-offset-display");
+let shadowYOffsetSlider = document.getElementById("shadow-y-offset-slider");
+let shadowYOffsetDisplay = document.getElementById("shadow-y-offset-display");
 
 // sync the intiial state
 button.classList.toggle("shadow-off", !shadowCheckbox.checked);
@@ -137,4 +139,25 @@ shadowXOffsetDisplay.addEventListener('change', () => {
     // update slider & shadow
     shadowXOffsetSlider.value = val;
     setShadowVars("--x-offset", `${val}px`);
+})
+
+// shadow y offset
+// note: it is different. y offset is positive in the down direction. let's reverse, multiply by -1.
+// essentially we multiply the value by -1 before making the change
+shadowYOffsetSlider.addEventListener('input', () => {
+    const val = Number(shadowYOffsetSlider.value);
+    // update
+    shadowYOffsetDisplay.value = val;
+    // mult by -1 for real change
+    setShadowVars("--y-offset", `${val * -1}px`);
+})
+shadowYOffsetDisplay.addEventListener('change', () => {
+    const rawVal = Number(shadowYOffsetDisplay.value);
+    // establish bounds
+    if (rawVal > Number(shadowYOffsetSlider.max)) shadowYOffsetDisplay.value = Number(shadowYOffsetSlider.max);
+    if (rawVal < Number(shadowYOffsetSlider.min)) shadowYOffsetDisplay.value = Number(shadowYOffsetSlider.min);
+    const val = Number(shadowYOffsetDisplay.value);
+    // update
+    shadowYOffsetSlider.value = val;
+    setShadowVars("--y-offset", `${val * -1}px`);
 })
