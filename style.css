@@ -87,6 +87,8 @@
 
     box-shadow: var(--x-offset) var(--y-offset) var(--blur-radius) var(--color);
     transition: transform .1s ease-out, box-shadow .1s ease-out;
+
+    border-style: solid;
 }
 
 /* ohhh there's a toggle off feature thing */

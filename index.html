@@ -96,7 +96,30 @@
         </div>
 
         <div class = "column">
-            <p>hi</p>
+            <div class = "color">
+                <label class = "label">Color:</label>
+                <!-- similar to above, color in hex -->
+                <input type = "color" id = "color" name = "color" value = "#ffffff">
+            </div>
+
+            <div class = "border-color">
+                <label class = "label">Border:</label>
+                <!-- just like above -->
+                <input type = "color" id = "border-color" name = "border-color" value = "#000000">
+            </div>
+
+            <div class = "border-width">
+                <label class = "label">Border Width:</label>
+                <!-- no max for it -->
+                <input type = "range" id = "border-width-slider" name = "border-width-slider" min = "0" max = "50" value = "1" step = "1">
+                <input class = "display" id = "border-width-display" name = "border-width-display" type = "number" placeholder = "###" value = "1">
+            </div>
+
+            <div class = "border-radius">
+                <label class = "label">Border Radius:</label>
+                <input type = "range" id = "border-radius-slider" name = "border-radius-slider" min = "0" max = "50" value = "0" step = "1">
+                <input class = "display" id = "border-radius-display" name = "border-radius-display" type = "number" placeholder = "###" value = "0">
+            </div>
         </div>
     </div>
 <script src = "main.js"></script>

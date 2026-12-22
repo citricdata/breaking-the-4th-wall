@@ -188,5 +188,57 @@ shadowColorPicker.addEventListener('input', () => {
     setShadowVars("--color", shadowColorPicker.value);
 });
 
-// need to add a clicking feature so that the button appears to move down, but only when shadow is on...
-// done in css
+
+// column 2
+// variables
+let colorPicker = document.getElementById("color");
+let borderColorPicker = document.getElementById("border-color");
+let borderWidthSlider = document.getElementById("border-width-slider");
+let borderWidthDisplay = document.getElementById("border-width-display");
+let borderRadiusSlider = document.getElementById("border-radius-slider");
+let borderRadiusDisplay = document.getElementById("border-radius-display");
+
+
+// color picker (background color duh)
+colorPicker.addEventListener("input", () => {
+    // change color of button
+    button.style.backgroundColor = colorPicker.value;
+});
+
+borderColorPicker.addEventListener("input", () => {
+    button.style.borderColor = borderColorPicker.value;
+});
+
+// border width
+borderWidthSlider.addEventListener("input", () => {
+    const val = Number(borderWidthSlider.value);
+    // update
+    borderWidthDisplay.value = val;
+    button.style.borderWidth = `${val}px`;
+});
+borderWidthDisplay.addEventListener("change", () => {
+    const rawVal = Number(borderWidthDisplay.value);
+    if (rawVal > Number(borderWidthSlider.max)) borderWidthDisplay.value = Number(borderWidthSlider.max);
+    if (rawVal < Number(borderWidthSlider.min)) borderWidthDisplay.value = Number(borderWidthSlider.min);
+    // update
+    const val = Number(borderWidthDisplay.value);
+    borderWidthSlider.value = val;
+    button.style.borderWidth = `${val}px`;
+});
+
+// border roundness (border radius)
+borderRadiusSlider.addEventListener('input', () => {
+    const val = Number(borderRadiusSlider.value);
+    // update
+    borderRadiusDisplay.value = val;
+    button.style.borderRadius = `${val}px`;
+});
+borderRadiusDisplay.addEventListener('change', () => {
+    const rawVal = Number(borderRadiusDisplay.value);
+    if (rawVal > Number(borderRadiusSlider.max)) borderRadiusDisplay.value = Number(borderRadiusSlider.max);
+    if (rawVal < Number(borderRadiusSlider.min)) borderRadiusDisplay.value = Number(borderRadiusSlider.min);
+    // update
+    const val = Number(borderRadiusDisplay.value);
+    borderRadiusSlider.value = val;
+    button.style.borderRadius = `${val}px`;
+});
