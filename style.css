@@ -41,19 +41,29 @@
 /* all options related stuff */
 /* options: parent class */
 .options {
-    height: 30vh;
+    height: 25vh;
     font-family:'Courier New', Courier, monospace; /* temp font for now */
     margin: 15px; /* move a little to the right */
 
     display: flex;
-    gap: 10px;
-    flex-direction: column;
+    gap: 20px;
 }
 
 /* the header, remove some of the margins under it */
 #options-label {
     margin-bottom: 10px;
     margin-top: 0px;
+}
+
+/* each column */
+.column, .shadow-options {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.column {
+    flex: 1;
 }
 
 /* make the add a shadow checkbox a little larger */

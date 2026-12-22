@@ -26,74 +26,78 @@
         <button id = "button">Click Me!</button>
     </div>
 
+    <!-- treated separately, or else it is made its own column. annoying.-->
+    <h1 id = "options-label">Options</h1>
+
     <div class = "options">
-        <h1 id = "options-label">Options</h1>
-
-        <!-- button height -->
-        <div class = "button-height">
-            <label class = "label">Button Height:</label>
-            <input type = "range" id = "height-slider" name = "height" min = "20" max = "500" value = "20" step = "1">
-            <input class = "display" id = "height-display" name = "height-display" type = "number" placeholder = "###" value = "20">
-        </div>
-
-
-        <!-- button width -->
-        <div class = "button-width">
-            <label class = "label">Button Width:</label>
-            <input type = "range" id = "width-slider" name = "width" min = "75" max = "1500" value = "75" step = "1">
-            <input class = "display" id = "width-display" name = "width-display" type = "number" placeholder = "###" value = "75">
-        </div>
         
+        <div class = "column">
+            <!-- button height -->
+            <div class = "button-height">
+                <label class = "label">Button Height:</label>
+                <input type = "range" id = "height-slider" name = "height" min = "20" max = "500" value = "20" step = "1">
+                <input class = "display" id = "height-display" name = "height-display" type = "number" placeholder = "###" value = "20">
+            </div>
 
-        <!-- text input for what the button says -->
-        <div class = "text-input">
-            <label class = "label">Button Text:</label>
-            <input class = "display" id = "text-input" name = "text-input" type = "text" placeholder = "text here">
+
+            <!-- button width -->
+            <div class = "button-width">
+                <label class = "label">Button Width:</label>
+                <input type = "range" id = "width-slider" name = "width" min = "75" max = "1500" value = "75" step = "1">
+                <input class = "display" id = "width-display" name = "width-display" type = "number" placeholder = "###" value = "75">
+            </div>
+            
+
+            <!-- text input for what the button says -->
+            <div class = "text-input">
+                <label class = "label">Button Text:</label>
+                <input class = "display" id = "text-input" name = "text-input" type = "text" placeholder = "text here">
+            </div>
+
+            <!-- add a button shadow option -->
+            <div class = "button-shadow">
+                <!-- do a checkmark thing -->
+                <label class = "label">Add Shadow:</label>
+                <input class = "display" id = "shadow-checkbox" name = "shadow-chekcbox" type = "checkbox" value = "no"> 
+            </div>
+
+            <!-- shadow and everything related -->
+
+            <div class = "shadow-options">
+                <!-- offset in the x direction -->
+                <div class = "shadow-x-offset">
+                    <label class = "label">X Offset:</label>
+                    <input type = "range" id = "shadow-x-offset-slider" name = "shadow-x-offset-slider" min = "-50" max = "50" value = "0" step = "1">
+                    <input class = "display" id = "shadow-x-offset-display" name = "shadow-x-offset-display" type = "number" placeholder = "###" value = "0">
+                </div>
+
+                <!-- offset in the y direction -->
+                <div class = "shadow-y-offset">
+                    <label class = "label">Y Offset:</label>
+                    <input type = "range" id = "shadow-y-offset-slider" name = "shadow-y-offset-slider" min = "-20" max = "20" value = "0" step = "1">
+                    <input class = "display" id = "shadow-y-offset-display" name = "shadow-y-offset-display" type = "number" placeholder = "###" value = "0">
+                </div>
+
+                <!-- shadow blur / radius thing -->
+                <div class = "shadow-blur-radius">
+                    <label class = "label">Blur Radius:</label>
+                    <!-- note: there is no real maximum for blur radius, let's cap at 50 -->
+                    <input type = "range" id = "shadow-blur-radius-slider" name = "shadow-blur-radius-slider" min = "0" max = "50" value = "0" step = "1">
+                    <input class = "display" id = "shadow-blur-radius-display" name = "shadow-blur-radius-display" type = "number" placeholder = "###" value = "0">
+                </div>
+
+                <!-- shadow color: using the native html color picker -->
+                <div class = "shadow-color">
+                    <label class = "label">Shadow Color:</label>
+                    <!-- color in hex -->
+                    <input type = "color" id = "shadow-color" name = "shadow-color" value = "#000000">
+                </div>
+            </div>
         </div>
 
-        <!-- add a button shadow option -->
-        <div class = "button-shadow">
-            <!-- do a checkmark thing -->
-             <label class = "label">Add Shadow:</label>
-             <input class = "display" id = "shadow-checkbox" name = "shadow-chekcbox" type = "checkbox" value = "no"> 
+        <div class = "column">
+            <p>hi</p>
         </div>
-
-        <!-- shadow and everything related -->
-
-        <div class = "shadow-options">
-            <!-- offset in the x direction -->
-            <div class = "shadow-x-offset">
-                <label class = "label">X Offset:</label>
-                <input type = "range" id = "shadow-x-offset-slider" name = "shadow-x-offset-slider" min = "-50" max = "50" value = "0" step = "1">
-                <input class = "display" id = "shadow-x-offset-display" name = "shadow-x-offset-display" type = "number" placeholder = "###" value = "0">
-            </div>
-
-            <!-- offset in the y direction -->
-            <div class = "shadow-y-offset">
-                <label class = "label">Y Offset:</label>
-                <input type = "range" id = "shadow-y-offset-slider" name = "shadow-y-offset-slider" min = "-20" max = "20" value = "0" step = "1">
-                <input class = "display" id = "shadow-y-offset-display" name = "shadow-y-offset-display" type = "number" placeholder = "###" value = "0">
-            </div>
-
-            <!-- shadow blur / radius thing -->
-            <div class = "shadow-blur-radius">
-                <label class = "label">Blur Radius:</label>
-                <!-- note: there is no real maximum for blur radius, let's cap at 50 -->
-                <input type = "range" id = "shadow-blur-radius-slider" name = "shadow-blur-radius-slider" min = "0" max = "50" value = "0" step = "1">
-                <input class = "display" id = "shadow-blur-radius-display" name = "shadow-blur-radius-display" type = "number" placeholder = "###" value = "0">
-            </div>
-
-            <!-- shadow color: using the native html color picker -->
-            <div class = "shadow-color">
-                <label class = "label">Shadow Color:</label>
-                <!-- color in hex -->
-                <input type = "color" id = "shadow-color" name = "shadow-color" value = "#000000">
-            </div>
-        </div>
-
-        <!-- text shadow is an option? we should add that too cuz why not -->
-
-
     </div>
 <script src = "main.js"></script>
 </body>
