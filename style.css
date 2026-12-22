@@ -76,9 +76,15 @@
     --color: black;
 
     box-shadow: var(--x-offset) var(--y-offset) var(--blur-radius) var(--color);
+    transition: transform .1s ease-out, box-shadow .1s ease-out;
 }
 
 /* ohhh there's a toggle off feature thing */
 #button.shadow-off {
+    box-shadow: none;
+}
+
+#button:not(.shadow-off):active {
+    transform: translate(var(--x-offset), var(--y-offset));
     box-shadow: none;
 }

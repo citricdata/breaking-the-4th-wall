@@ -178,7 +178,7 @@ shadowBlurRadiusDisplay.addEventListener('change', () => {
     const val = Number(shadowBlurRadiusDisplay.value);
     // update
     shadowBlurRadiusSlider.value = val;
-    setShadowVars("--blur-radius", `#${val}px`);
+    setShadowVars("--blur-radius", `${val}px`);
 });
 
 // shadow color: using the html native color picker
@@ -188,5 +188,5 @@ shadowColorPicker.addEventListener('input', () => {
     setShadowVars("--color", shadowColorPicker.value);
 });
 
-
-// note: need to add a clicking feature so that the button appears to move down, but only when shadow is on...
+// need to add a clicking feature so that the button appears to move down, but only when shadow is on...
+// done in css
