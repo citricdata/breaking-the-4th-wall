@@ -38,6 +38,26 @@
     height: 60vh;
 }
 
+/* all options related stuff */
+/* options: parent class */
 .options {
-    height: 35vh;
+    height: 30vh;
+    font-family:'Courier New', Courier, monospace; /* temp font for now */
+    margin: 15px; /* move a little to the right */
+
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+}
+
+/* the header, remove some of the margins under it */
+#options-label {
+    margin-bottom: 10px;
+    margin-top: 0px;
+}
+
+/* make the add a shadow checkbox a little larger */
+#shadow-checkbox {
+    width: 15px;
+    height: 15px;
 }

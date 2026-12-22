@@ -30,18 +30,33 @@
         <h1 id = "options-label">Options</h1>
 
         <!-- button height -->
-        <label class = "label">Button Height</label>
-        <input type = "range" id = "height-slider" name = "height" min = "20" max = "500" value = "20" step = "1">
-        <input class = "display" id = "height-display" name = "height-display" type = "number" placeholder = "###" value = "20">
+        <div class = "button-height">
+            <label class = "label">Button Height:</label>
+            <input type = "range" id = "height-slider" name = "height" min = "20" max = "500" value = "20" step = "1">
+            <input class = "display" id = "height-display" name = "height-display" type = "number" placeholder = "###" value = "20">
+        </div>
+
 
         <!-- button width -->
-        <label class = "label">Button Width</label>
-        <input type = "range" id = "width-slider" name = "width" min = "75" max = "1500" value = "75" step = "1">
-        <input class = "display" id = "width-display" name = "width-display" type = "number" placeholder = "###" value = "75">
+        <div class = "button-width">
+            <label class = "label">Button Width:</label>
+            <input type = "range" id = "width-slider" name = "width" min = "75" max = "1500" value = "75" step = "1">
+            <input class = "display" id = "width-display" name = "width-display" type = "number" placeholder = "###" value = "75">
+        </div>
+        
 
         <!-- text input for what the button says -->
-        <label class = "label">Text:</label>
-        <input class = "display" id = "text-input" name = "text-input" type = "text" placeholder = "text here">
+        <div class = "text-input">
+            <label class = "label">Button Text:</label>
+            <input class = "display" id = "text-input" name = "text-input" type = "text" placeholder = "text here">
+        </div>
+
+        <!-- add a button shadow option -->
+        <div class = "button-shadow">
+            <!-- do a checkmark thing -->
+             <label class = "label">Add Shadow:</label>
+             <input class = "display" id = "shadow-checkbox" name = "shadow-chekcbox" type = "checkbox" value = "no"> 
+        </div>
 
     </div>
 <script src = "main.js"></script>
