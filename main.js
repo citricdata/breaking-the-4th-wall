@@ -115,6 +115,7 @@ let shadowYOffsetDisplay = document.getElementById("shadow-y-offset-display");
 let shadowBlurRadiusSlider = document.getElementById("shadow-blur-radius-slider");
 let shadowBlurRadiusDisplay = document.getElementById("shadow-blur-radius-display");
 let shadowColorPicker = document.getElementById("shadow-color");
+let shadowColorPickerLabel = document.getElementById("shadow-color-label");
 
 // sync the intiial state
 button.classList.toggle("shadow-off", !shadowCheckbox.checked);
@@ -184,15 +185,19 @@ shadowBlurRadiusDisplay.addEventListener('change', () => {
 // shadow color: using the html native color picker
 // input is live, change isn't
 shadowColorPicker.addEventListener('input', () => {
+    const val = shadowColorPicker.value
     // change the shadow
-    setShadowVars("--color", shadowColorPicker.value);
+    setShadowVars("--color", val);
+    shadowColorPickerLabel.textContent = val;
 });
 
 
 // column 2
 // variables
 let colorPicker = document.getElementById("color");
+let colorPickerLabel = document.getElementById("color-label");
 let borderColorPicker = document.getElementById("border-color");
+let borderColorPickerLabel = document.getElementById("border-color-label");
 let borderWidthSlider = document.getElementById("border-width-slider");
 let borderWidthDisplay = document.getElementById("border-width-display");
 let borderRadiusSlider = document.getElementById("border-radius-slider");
@@ -201,12 +206,16 @@ let borderRadiusDisplay = document.getElementById("border-radius-display");
 
 // color picker (background color duh)
 colorPicker.addEventListener("input", () => {
+    const val = colorPicker.value;
     // change color of button
-    button.style.backgroundColor = colorPicker.value;
+    button.style.backgroundColor = val;
+    colorPickerLabel.textContent = val;
 });
 
 borderColorPicker.addEventListener("input", () => {
-    button.style.borderColor = borderColorPicker.value;
+    const val = borderColorPicker.value;
+    button.style.borderColor = val;
+    borderColorPickerLabel.textContent = val;
 });
 
 // border width
@@ -276,6 +285,12 @@ resetButton.addEventListener('click', () => {
             input.value = input.defaultValue;
         }
     });
+
+    // clear up the three color labels
+    const colorLabels = [shadowColorPickerLabel, colorPickerLabel, borderColorPickerLabel];
+    for (const label of colorLabels) {
+        label.textContent = '';
+    }
 
     // reset the actual button
     button.removeAttribute("style"); // removes everything that we set in js. css base is untouched.
