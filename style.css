@@ -49,6 +49,7 @@
 #options-label {
     margin-bottom: 0px;
     margin-top: 0px;
+    margin-left: 15px;
 }
 
 /* reset button */
@@ -129,7 +130,36 @@
 
 #button:hover {
     background-color: var(--hover-color);
-    cursor: pointer;
 }
 
-/* next: add cursor events */
+/* cursor events */
+button:hover {
+    cursor:pointer;
+}
+label {
+    cursor:text;
+}
+input[type="color"] {
+    cursor:pointer;
+}
+
+/* specifically for the sliders */
+input[type = "range"] {
+    cursor:pointer;
+}
+/* hover over the thumb */
+input[type="range"]::-webkit-slider-thumb {
+    cursor: grab;
+}
+/* actively drag */
+input[type="range"]:active::-webkit-slider-thumb {
+    cursor:grabbing;
+}
+
+/* moz range for firefox users */
+input[type = "range"]::-moz-range-thumb {
+    cursor: grab;
+}
+input[type="range"]:active::-moz-range-thumb{
+    cursor:grabbing;
+}
