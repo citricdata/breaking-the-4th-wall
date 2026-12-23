@@ -95,11 +95,15 @@
     four parts of the thing: x, y, radius, color
 */
 #button {
+    /* for shadows */
     --x-offset: 0px;
     --y-offset: 0px;
     --blur-radius: 0px;
     --color: black;
     --blur-scale: 1;
+
+    /* color for hover */
+    --hover-color: #d3d3d3;
 
     box-shadow: var(--x-offset) var(--y-offset) var(--blur-radius) var(--color);
     transition: transform .1s ease-out, box-shadow .1s ease-out;
@@ -122,3 +126,10 @@
     transform: translate(var(--x-offset), var(--y-offset)) scale(var(--blur-scale));
     box-shadow: none;
 }
+
+#button:hover {
+    background-color: var(--hover-color);
+    cursor: pointer;
+}
+
+/* next: add cursor events */

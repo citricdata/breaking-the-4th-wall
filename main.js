@@ -217,7 +217,8 @@ let borderWidthSlider = document.getElementById("border-width-slider");
 let borderWidthDisplay = document.getElementById("border-width-display");
 let borderRadiusSlider = document.getElementById("border-radius-slider");
 let borderRadiusDisplay = document.getElementById("border-radius-display");
-
+let hoverColorPicker = document.getElementById("hover-color");
+let hoverColorPickerLabel = document.getElementById("hover-color-label");
 
 // color picker (background color duh)
 colorPicker.addEventListener("input", () => {
@@ -271,7 +272,13 @@ borderRadiusDisplay.addEventListener('change', () => {
     resizeText();
 });
 
-
+// change color when the mouse hovers over
+hoverColorPicker.addEventListener('input', () => {
+    const val = hoverColorPicker.value;
+    // update the property and label
+    button.style.setProperty("--hover-color", val);
+    hoverColorPickerLabel.textContent = val;
+});
 
 
 
@@ -302,7 +309,7 @@ resetButton.addEventListener('click', () => {
     });
 
     // clear up the three color labels
-    const colorLabels = [shadowColorPickerLabel, colorPickerLabel, borderColorPickerLabel];
+    const colorLabels = [shadowColorPickerLabel, colorPickerLabel, borderColorPickerLabel, hoverColorPickerLabel];
     for (const label of colorLabels) {
         label.textContent = '';
     }
