@@ -99,11 +99,14 @@
     --y-offset: 0px;
     --blur-radius: 0px;
     --color: black;
+    --blur-scale: 1;
 
     box-shadow: var(--x-offset) var(--y-offset) var(--blur-radius) var(--color);
     transition: transform .1s ease-out, box-shadow .1s ease-out;
 
     border-style: solid;
+
+    
 }
 
 /* ohhh there's a toggle off feature thing */
@@ -111,7 +114,11 @@
     box-shadow: none;
 }
 
+#button.shadow-off:active {
+    transform: none;
+}
+
 #button:not(.shadow-off):active {
-    transform: translate(var(--x-offset), var(--y-offset));
+    transform: translate(var(--x-offset), var(--y-offset)) scale(var(--blur-scale));
     box-shadow: none;
 }

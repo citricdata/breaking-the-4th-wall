@@ -166,11 +166,24 @@ shadowYOffsetDisplay.addEventListener('change', () => {
     setShadowVars("--y-offset", `${val * -1}px`);
 });
 
+function updateButtonScaleFromBlur(blurRadius) {
+    // higher blur = greater scale transformation
+    const rawScale = 1.0 - blurRadius*.005;
+    // clamp it so it can't go too far
+    const finalScale = Math.max(.8, Math.min(rawScale, 1.0));
+    // apply this to the button
+    button.style.setProperty("--blur-scale", finalScale); 
+}
+// call at the start
+updateButtonScaleFromBlur(Number(shadowBlurRadiusSlider.value));
+
 // shadow blur radius
 shadowBlurRadiusSlider.addEventListener('input', () => {
     const val = Number(shadowBlurRadiusSlider.value);
     shadowBlurRadiusDisplay.value = val;
     setShadowVars("--blur-radius", `${val}px`);
+    // update button scale for transformation
+    updateButtonScaleFromBlur(val);
 });
 shadowBlurRadiusDisplay.addEventListener('change', () => {
     const rawVal = Number(shadowBlurRadiusDisplay.value);
@@ -180,6 +193,8 @@ shadowBlurRadiusDisplay.addEventListener('change', () => {
     // update
     shadowBlurRadiusSlider.value = val;
     setShadowVars("--blur-radius", `${val}px`);
+    // update button scale
+    updateButtonScaleFromBlur(val);
 });
 
 // shadow color: using the html native color picker
