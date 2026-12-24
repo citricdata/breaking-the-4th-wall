@@ -285,6 +285,7 @@ hoverColorPicker.addEventListener('input', () => {
 /* COLUMN 3 */
 let textColorPicker = document.getElementById("text-color");
 let textColorPickerLabel = document.getElementById("text-color-label");
+let fontPicker = document.getElementById("font-picker");
 
 textColorPicker.addEventListener('input', () => {
     const val = textColorPicker.value;
@@ -293,9 +294,27 @@ textColorPicker.addEventListener('input', () => {
     textColorPickerLabel.textContent = val;
 })
 
+// fonts setup: using all default fonts according to https://www.w3schools.com/cssref/css_websafe_fonts.php
+const fonts = ["Arial", "Verdana", "Tahoma", "Trebuchet MS", "Times New Roman", "Georgia", "Garamond", "Courier New", "Brush Script MT"];
 
+// loop through everything to add options to the dropdown
+fonts.forEach(font => {
+    // Option(text,value) makes a new <option> element
+    const option = new Option(font, font);
 
+    // preview the font in the dropdown
+    option.style.fontFamily = font;
 
+    fontPicker.add(option);
+})
+
+// our listener
+fontPicker.addEventListener('change', () => {
+    button.style.fontFamily = `${fontPicker.value}, sans-serif`;
+
+    // update box as fonts are different
+    resizeText();
+})
 
 
 
@@ -323,6 +342,9 @@ resetButton.addEventListener('click', () => {
     for (const label of colorLabels) {
         label.textContent = '';
     }
+
+    // hard reset font to Arial
+    fontPicker.value = "Arial";
 
     // reset the actual button
     button.removeAttribute("style"); // removes everything that we set in js. css base is untouched.
