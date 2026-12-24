@@ -286,6 +286,8 @@ hoverColorPicker.addEventListener('input', () => {
 let textColorPicker = document.getElementById("text-color");
 let textColorPickerLabel = document.getElementById("text-color-label");
 let fontPicker = document.getElementById("font-picker");
+let fontWeightSlider = document.getElementById("font-weight-slider");
+let fontWeightDisplay = document.getElementById("font-weight-display");
 
 textColorPicker.addEventListener('input', () => {
     const val = textColorPicker.value;
@@ -310,6 +312,28 @@ fontPicker.addEventListener('change', () => {
     resizeText();
 });
 
+// font weight slider
+fontWeightSlider.addEventListener('input', () => {
+    const val = Number(fontWeightSlider.value);
+    // update display and button font
+    fontWeightDisplay.value = val;
+    // calc real val
+    const realVal = (val + 1)*100;
+    button.style.fontWeight = realVal;
+});
+
+fontWeightDisplay.addEventListener('change', () => {
+    const rawVal = Number(fontWeightDisplay.value);
+    if (rawVal > Number(fontWeightSlider.max))  fontWeightDisplay.value = Number(fontWeightSlider.max);
+    if (rawVal < Number(fontWeightSlider.min)) fontWeightDisplay.value = Number(fontWeightSlider.min);
+    const val = Number(fontWeightDisplay.value);
+
+    // update slider
+    fontWeightSlider.value = val;
+    // calc real val
+    const realVal = (val + 1)*100;
+    button.style.fontWeight = realVal;
+})
 
 
 
@@ -322,7 +346,10 @@ fontPicker.addEventListener('change', () => {
 
 
 
-// font import stuff
+
+
+
+// font import stuff from column 3...
 let fontImportDialog = document.getElementById("font-import-dialog");
 fontImportDialog.addEventListener("click", (event) => {
     // close it if clicks are outside
