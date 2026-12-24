@@ -292,21 +292,15 @@ textColorPicker.addEventListener('input', () => {
     // update everything
     button.style.setProperty("--text-color", val);
     textColorPickerLabel.textContent = val;
-})
+});
 
 // fonts setup: using all default fonts according to https://www.w3schools.com/cssref/css_websafe_fonts.php
 const fonts = ["Arial", "Verdana", "Tahoma", "Trebuchet MS", "Times New Roman", "Georgia", "Garamond", "Courier New", "Brush Script MT"];
 
 // loop through everything to add options to the dropdown
 fonts.forEach(font => {
-    // Option(text,value) makes a new <option> element
-    const option = new Option(font, font);
-
-    // preview the font in the dropdown
-    option.style.fontFamily = font;
-
-    fontPicker.add(option);
-})
+    addFont(font);
+});
 
 // our listener
 fontPicker.addEventListener('change', () => {
@@ -314,7 +308,7 @@ fontPicker.addEventListener('change', () => {
 
     // update box as fonts are different
     resizeText();
-})
+});
 
 
 
@@ -322,6 +316,101 @@ fontPicker.addEventListener('change', () => {
 
 
 
+
+
+
+
+
+
+// font import stuff
+let fontImportDialog = document.getElementById("font-import-dialog");
+fontImportDialog.addEventListener("click", (event) => {
+    // close it if clicks are outside
+    if (event.target === fontImportDialog) fontImportDialog.close();
+});
+
+let fontSubmitButton = document.getElementById("font-import-submit");
+let fontInput = document.getElementById("font-import-input");
+fontSubmitButton.addEventListener("click", () => {
+    const rawString = fontInput.value;
+    fontSubmitButton.textContent = "Importing..."
+    // the text we need to identify
+    /* example of how it looks:
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    We need to take out everything in that third link. 
+    */
+    // backslashes escape the forward slashes and dots. wildcard: match characters until you reach a double quote (or single), + is to keep grabbing till then.
+    const match = rawString.match(/https:\/\/fonts\.googleapis\.com\/css2\?[^"']+/);
+
+    // grab the matched string
+    if (match !== null) {
+        // url works, let's go go go
+        const fontURL = match[0];
+        const URLobject = new URL(fontURL);
+        const families = URLobject.searchParams.getAll("family");
+        const fontNames = families.map(family => family.split(":")[0])
+        //fontSubmitButton.textContent = fontNames;
+
+        // make the link element
+        const link = document.createElement('link');
+        link.rel = 'stylesheet'
+        link.href = fontURL;
+
+        // link onload and onerror to check if it loaded successfully or not
+        link.onload = async () => {
+            // success, we close
+            for (const name of fontNames) {
+                // await font
+                await document.fonts.load(`16px "${name}"`);
+                // if not already in list, then add it
+                if (!fonts.includes(name)) {
+                    fonts.push(name);
+                    addFont(name);
+                }
+            }
+            // apply first new font
+            fontPicker.value = fontNames[0];
+            button.style.fontFamily = `"${fontNames[0]}", sans-serif`;
+            resizeText();
+
+            // clean up
+            fontSubmitButton.textContent = "Import"; // return original label
+            fontInput.value = "";
+            fontImportDialog.close();
+        }
+        link.onerror = () => {
+            fontImportFailed();
+        }
+
+        document.head.appendChild(link);
+        
+    } else {
+        fontImportFailed();
+    }
+});
+
+// function to add fonts
+function addFont(font) {
+    // Option(text,value) makes a new <option> element
+    const option = new Option(font, font);
+
+    // preview the font in the dropdown
+    option.style.fontFamily = font;
+
+    fontPicker.add(option);
+}
+
+function fontImportFailed() {
+    fontSubmitButton.textContent = "An Error Occured";
+    // delay a second before bringing back the add.
+    setTimeout(() => {
+        fontSubmitButton.textContent = "Import";
+    }, 1000);
+
+    fontInput.value = "";
+}
 
 
 /* RESET BUTTON FUNCTIONALITY */

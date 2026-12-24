@@ -137,6 +137,32 @@
     background-color: var(--hover-color);
 }
 
+/* import font button font = courier new */
+#import-btn {
+    font-family:'Courier New', Courier, monospace;
+    background: white;
+}
+
+#font-import-dialog {
+    padding: 0;
+}
+
+.font-import-insides {
+    padding: 15px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* cursor events */
 button:hover {
     cursor:pointer;
@@ -168,3 +194,4 @@ input[type = "range"]::-moz-range-thumb {
 input[type="range"]:active::-moz-range-thumb{
     cursor:grabbing;
 }
+

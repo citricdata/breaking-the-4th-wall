@@ -147,10 +147,31 @@
             <div class = "text-font">
                 <label class = "label">Font:</label>
                 <select id = "font-picker"></select>
-                <button id = "import-btn">Import Font</button>
+                <button id = "import-btn" commandfor="font-import-dialog" command = "show-modal">Import Font</button>
             </div>
         </div>
     </div>
+
+    <!-- popup for the font import option 
+     https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog -->
+    <div class = "font-import">
+        <!-- we could have done closedby = "any" but that doesn't work in safari -->
+        <dialog id = "font-import-dialog">
+            <div class = "font-import-insides">
+                <h3>Import Font</h3>
+                <ol>
+                    <li>Go to fonts.google.com and find your font.</li>
+                    <li>Click "Get font", then click "Get embed code"</li>
+                    <li>Copy the first block that appears, the one starting with &lt;link rel = "preconnect"...</li>
+                    <li>Paste that whole block here:</li>
+                </ol>
+                <input id = "font-import-input" type = "text" placeholder = "paste here">
+                <button id = "font-import-submit">Import</button>
+                <button commandfor="font-import-dialog" command="close">Cancel</button>
+            </div>
+        </dialog> 
+    </div>
+
 <script src = "main.js"></script>
 </body>
 </html>
