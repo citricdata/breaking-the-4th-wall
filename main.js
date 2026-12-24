@@ -282,6 +282,16 @@ hoverColorPicker.addEventListener('input', () => {
 
 
 
+/* COLUMN 3 */
+let textColorPicker = document.getElementById("text-color");
+let textColorPickerLabel = document.getElementById("text-color-label");
+
+textColorPicker.addEventListener('input', () => {
+    const val = textColorPicker.value;
+    // update everything
+    button.style.setProperty("--text-color", val);
+    textColorPickerLabel.textContent = val;
+})
 
 
 
@@ -309,7 +319,7 @@ resetButton.addEventListener('click', () => {
     });
 
     // clear up the three color labels
-    const colorLabels = [shadowColorPickerLabel, colorPickerLabel, borderColorPickerLabel, hoverColorPickerLabel];
+    const colorLabels = [shadowColorPickerLabel, colorPickerLabel, borderColorPickerLabel, hoverColorPickerLabel, textColorPickerLabel];
     for (const label of colorLabels) {
         label.textContent = '';
     }
