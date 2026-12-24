@@ -151,7 +151,13 @@
     padding: 15px;
 }
 
+#import-font-header {
+    font-size: 30px;
+}
 
+li {
+    font-family:'Courier New', Courier, monospace;
+}
 
 
 
