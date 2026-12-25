@@ -82,8 +82,8 @@
     flex: 1;
 }
 
-/* make the add a shadow checkbox a little larger */
-#shadow-checkbox {
+/* make the checkboxes a little larger */
+.display[type="checkbox"] {
     width: 15px;
     height: 15px;
 }

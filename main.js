@@ -288,6 +288,7 @@ let textColorPickerLabel = document.getElementById("text-color-label");
 let fontPicker = document.getElementById("font-picker");
 let fontWeightSlider = document.getElementById("font-weight-slider");
 let fontWeightDisplay = document.getElementById("font-weight-display");
+let fontItalicCheckbox = document.getElementById("italic-checkbox");
 
 textColorPicker.addEventListener('input', () => {
     const val = textColorPicker.value;
@@ -335,7 +336,15 @@ fontWeightDisplay.addEventListener('change', () => {
     button.style.fontWeight = realVal;
 })
 
-
+// font italic checkbox time
+// start by making it unchecked
+fontItalicCheckbox.checked = false;
+// event listener
+fontItalicCheckbox.addEventListener('change', () => {
+    const checked = fontItalicCheckbox.checked;
+    if (checked) button.style.fontStyle = "italic";
+    if (!checked) button.style.fontStyle = ""; // clear the style
+})
 
 
 
