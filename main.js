@@ -289,6 +289,7 @@ let fontPicker = document.getElementById("font-picker");
 let fontWeightSlider = document.getElementById("font-weight-slider");
 let fontWeightDisplay = document.getElementById("font-weight-display");
 let fontItalicCheckbox = document.getElementById("italic-checkbox");
+let fontTransformPicker = document.getElementById("font-transform-picker");
 
 textColorPicker.addEventListener('input', () => {
     const val = textColorPicker.value;
@@ -334,7 +335,7 @@ fontWeightDisplay.addEventListener('change', () => {
     // calc real val
     const realVal = (val + 1)*100;
     button.style.fontWeight = realVal;
-})
+});
 
 // font italic checkbox time
 // start by making it unchecked
@@ -344,11 +345,29 @@ fontItalicCheckbox.addEventListener('change', () => {
     const checked = fontItalicCheckbox.checked;
     if (checked) button.style.fontStyle = "italic";
     if (!checked) button.style.fontStyle = ""; // clear the style
+});
+
+// font transform options & style
+// setup all the options we have
+const fontTransformOptions = ["No Change", "Capitalize", "Uppercase", "Lowercase"];
+fontTransformOptions.forEach(transform => {
+    // we could make an addoption function but honestly it doesn't matter enough
+    // just bring in those lines here lol
+    const option = new Option(transform, transform);
+    // don't do the preview thing cuz "No Change" wont' work
+    fontTransformPicker.add(option);
+});
+
+// actual listener
+fontTransformPicker.addEventListener('change', () => {
+    // remember "No Change" isn't an actual css thing, it's just my default...
+    if (fontTransformPicker.value !== "No Change") {
+        // do the other three
+        button.style.textTransform = fontTransformPicker.value;
+    } else {
+        button.style.textTransform = "";
+    }
 })
-
-
-
-
 
 
 
@@ -470,6 +489,9 @@ resetButton.addEventListener('click', () => {
 
     // hard reset font to Arial
     fontPicker.value = "Arial";
+
+    // hard reset transform to No Change
+    fontTransformPicker.value = "No Change";
 
     // reset the actual button
     button.removeAttribute("style"); // removes everything that we set in js. css base is untouched.
