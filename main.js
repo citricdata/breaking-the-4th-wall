@@ -290,6 +290,7 @@ let fontWeightSlider = document.getElementById("font-weight-slider");
 let fontWeightDisplay = document.getElementById("font-weight-display");
 let fontItalicCheckbox = document.getElementById("italic-checkbox");
 let fontTransformPicker = document.getElementById("font-transform-picker");
+let textDecorPicker = document.getElementById("text-decor-picker");
 
 textColorPicker.addEventListener('input', () => {
     const val = textColorPicker.value;
@@ -367,11 +368,27 @@ fontTransformPicker.addEventListener('change', () => {
     } else {
         button.style.textTransform = "";
     }
+});
+
+// font decoration options & style
+// set up the lists 
+const textDecorOptions = ["None", "Line-Through", "Underline", "Overline", "Underline & Overline" ];
+textDecorOptions.forEach(decor => {
+    // similar as above, make each option element
+    const option = new Option(decor); // second elemnt isn't needed, it's the same
+    // don't do preview thing, as underline & overline doesn't work
+    textDecorPicker.add(option);
+});
+
+textDecorPicker.addEventListener('change', () => {
+    // the underline overline thing
+    const val = textDecorPicker.value;
+    if (val !== "Underline & Overline") {
+        button.style.textDecoration = val;
+    } else {
+        button.style.textDecoration = "underline overline"; // proper syntax version
+    }
 })
-
-
-
-
 
 
 
@@ -493,11 +510,13 @@ resetButton.addEventListener('click', () => {
     // hard reset transform to No Change
     fontTransformPicker.value = "No Change";
 
+    // hard reset text decor to none
+    textDecorPicker.value = "None";
+
     // reset the actual button
     button.removeAttribute("style"); // removes everything that we set in js. css base is untouched.
     button.textContent = "Click Me!"; // not set in css, so we have to bring it back
     button.classList.toggle("shadow-off", !shadowCheckbox.checked);
 
     resizeText();
-
 });
