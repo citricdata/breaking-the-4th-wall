@@ -1,3 +1,8 @@
+html, body {
+    margin: 0;
+    padding: 0;
+}
+
 .top {
     display: flex;
     justify-content: space-between;
@@ -29,14 +34,64 @@
     height: auto;
     margin: 0 15px 0 0;
 }
-
+/* 
 .canvas {
     display: flex;
     justify-content: center;
     align-items: center;
     width: 100%;
     height: 60vh;
+    /* some spacing in between */ /*
+    margin-top: .5vh;
+    margin-bottom: .5vh;
+    border-radius: 10px;
+    
+
+    /* base color of off-white, a very pale green/aqua:  #d0f5de*/ /*
+    --bg-color: #eefaf3;
+    background-color: var(--bg-color);
+    /* a light gray style dot, in the same blue */ /*
+    --dot-color: #9b9c9e;
+    background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+    /* spacing between the dots, the size of each image */ /*
+    background-size: 10px 10px;
+} */
+
+.canvas {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 60vh;
+    /* some spacing in between */
+    margin-top: .5vh;
+    margin-bottom: .5vh;
+    border-radius: 10px;
+    overflow: hidden; /* avoid extra content */
+
+    /* color vars & set the background-color */
+    --bg-color: #eefaf3;
+    --dot-color: #9b9c9e;
+    background-color: var(--bg-color);
 }
+/* use the pseudo element to avoid the four dots in the rounded corners */
+.canvas::before {
+    content: "";
+    position: absolute;
+    /* pulls dot grid pxs from edge so it clears the border */
+    inset: 8px;
+    background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+
+    background-size: 10px 10px;
+}
+/* button under canvas: fix: */
+.canvas > * {
+    position: relative;
+    z-index: 1;
+}
+
+
 
 /* the header, remove some of the margins under it */
 
