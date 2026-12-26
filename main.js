@@ -520,3 +520,62 @@ resetButton.addEventListener('click', () => {
 
     resizeText();
 });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* DRAGGABILITY FUNCTIONALITY */
+let startX, startY;
+
+button.addEventListener("pointerdown", (e) => {
+    // remember where we grabbed. relative to button's current offset
+    startX = e.clientX - (parseFloat(button.style.left) || 0);
+    startY = e.clientY - (parseFloat(button.style.top) || 0);
+    button.setPointerCapture(e.pointerId); // keep getting events if the mouse slips off
+});
+
+button.addEventListener("pointermove", (e) => {
+    // if not dragging...
+    if (!button.hasPointerCapture(e.pointerId)) return;
+    button.classList.add("dragging"); // adding dragging to the css classlist
+    // using the moveButton function written below
+    moveButton(e.clientX - startX, e.clientY - startY);
+});
+
+button.addEventListener("lostpointercapture", (e) => {
+    button.classList.remove("dragging");
+});
+
+// the move button function has to be able to keep everything inside too.
+// and we need to build functionality in the case that it's against the border and is changed
+const canvas = document.querySelector(".canvas");
+const EDGE = 3; // kepe square corners clear of the canvas' rounded ones
+
+function moveButton(x,y) {
+    const maxX = Math.max(0, (canvas.clientWidth - button.offsetWidth)/2 - EDGE);
+    const maxY = Math.max(0, (canvas.clientHeight - button.offsetHeight)/2 - EDGE);
+
+    button.style.left = `${Math.min(maxX, Math.max(-maxX, x))}px`; // clamping them both
+    button.style.top = `${Math.min(maxY, Math.max(-maxY, y))}px`;
+}
+
+// what's mentioend above. functionality for when its against the border and changed
+// https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver
+const observer = new ResizeObserver(() => {
+    moveButton(parseFloat(button.style.left) || 0, parseFloat(button.style.top) || 0);
+});
+observer.observe(button, {box: "border-box"});
+observer.observe(canvas);

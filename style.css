@@ -171,7 +171,15 @@ html, body {
 
     border-style: solid;
 
-    
+    /* for the grabbing features */
+    max-width: 100%;
+    max-height: 100%;
+    touch-action: none;
+    user-select: none;
+}
+
+#button.dragging {
+    cursor: grabbing;
 }
 
 /* ohhh there's a toggle off feature thing */
