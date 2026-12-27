@@ -91,6 +91,16 @@ html, body {
     z-index: 1;
 }
 
+.canvas > .board-button {
+    position: absolute;
+}
+
+#button2 {
+    /* making sure it doesn't start under the other one */
+    top: 20px;
+    left: 20px;
+}
+
 
 
 /* the header, remove some of the margins under it */
@@ -150,7 +160,7 @@ html, body {
     2. use them to make changes to box-shadow (boxShadow) in js
     four parts of the thing: x, y, radius, color
 */
-#button {
+.board-button {
     /* for shadows */
     --x-offset: 0px;
     --y-offset: 0px;
@@ -178,26 +188,30 @@ html, body {
     user-select: none;
 }
 
-#button.dragging {
+.board-button.dragging {
     cursor: grabbing;
 }
 
 /* ohhh there's a toggle off feature thing */
-#button.shadow-off {
+.board-button.shadow-off {
     box-shadow: none;
 }
 
-#button.shadow-off:active {
+.board-button.shadow-off:active {
     transform: none;
 }
 
-#button:not(.shadow-off):active {
+.board-button:not(.shadow-off):active {
     transform: translate(var(--x-offset), var(--y-offset)) scale(var(--blur-scale));
     box-shadow: none;
 }
 
-#button:hover {
+.board-button:hover {
     background-color: var(--hover-color);
+}
+
+.board-button.selected {
+    outline: 5px solid rgb(84, 163, 236);
 }
 
 /* import font button font = courier new */

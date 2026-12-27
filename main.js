@@ -538,44 +538,69 @@ resetButton.addEventListener('click', () => {
 
 
 /* DRAGGABILITY FUNCTIONALITY */
-let startX, startY;
+function makeDraggable(b){
+    let startX, startY;
 
-button.addEventListener("pointerdown", (e) => {
-    // remember where we grabbed. relative to button's current offset
-    startX = e.clientX - (parseFloat(button.style.left) || 0);
-    startY = e.clientY - (parseFloat(button.style.top) || 0);
-    button.setPointerCapture(e.pointerId); // keep getting events if the mouse slips off
-});
 
-button.addEventListener("pointermove", (e) => {
-    // if not dragging...
-    if (!button.hasPointerCapture(e.pointerId)) return;
-    button.classList.add("dragging"); // adding dragging to the css classlist
-    // using the moveButton function written below
-    moveButton(e.clientX - startX, e.clientY - startY);
-});
+    b.addEventListener("pointerdown", (e) => {
+        // remember where we grabbed. relative to button's current offset
+        startX = e.clientX - b.offsetLeft;
+        startY = e.clientY - b.offsetTop;
+        b.setPointerCapture(e.pointerId); // keep getting events if the mouse slips off
+    });
 
-button.addEventListener("lostpointercapture", (e) => {
-    button.classList.remove("dragging");
-});
+    b.addEventListener("pointermove", (e) => {
+        // if not dragging...
+        if (!b.hasPointerCapture(e.pointerId)) return;
+        b.classList.add("dragging"); // adding dragging to the css classlist
+        // using the moveButton function written below
+        moveButton(b, e.clientX - startX, e.clientY - startY);
+    });
+
+    b.addEventListener("lostpointercapture", (e) => {
+        b.classList.remove("dragging");
+    });
+
+    observer.observe(b, {box: "border-box"});
+
+}
 
 // the move button function has to be able to keep everything inside too.
 // and we need to build functionality in the case that it's against the border and is changed
 const canvas = document.querySelector(".canvas");
 const EDGE = 3; // kepe square corners clear of the canvas' rounded ones
 
-function moveButton(x,y) {
-    const maxX = Math.max(0, (canvas.clientWidth - button.offsetWidth)/2 - EDGE);
-    const maxY = Math.max(0, (canvas.clientHeight - button.offsetHeight)/2 - EDGE);
+// change: adding b, now it takes in which button to move
+function moveButton(b, x,y) {
+    const maxX = canvas.clientWidth - b.offsetWidth - EDGE;
+    const maxY = canvas.clientHeight - b.offsetHeight - EDGE;
 
-    button.style.left = `${Math.min(maxX, Math.max(-maxX, x))}px`; // clamping them both
-    button.style.top = `${Math.min(maxY, Math.max(-maxY, y))}px`;
+    b.style.left = `${Math.max(EDGE, Math.min(maxX, x))}px`; // clamping them both
+    b.style.top = `${Math.max(EDGE, Math.min(maxY, y))}px`;
 }
 
 // what's mentioend above. functionality for when its against the border and changed
 // https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver
 const observer = new ResizeObserver(() => {
-    moveButton(parseFloat(button.style.left) || 0, parseFloat(button.style.top) || 0);
+    document.querySelectorAll(".board-button").forEach((b) => {
+        moveButton(b, b.offsetLeft, b.offsetTop);
+    });
 });
-observer.observe(button, {box: "border-box"});
 observer.observe(canvas);
+
+// button selecter function
+function selectedButton(clicked) {
+    // remove selected from current button
+    button.classList.remove("selected");
+
+    // make button refer to the one clicked
+    button = clicked;
+
+    // add selected to the new button
+    button.classList.add("selected");
+}
+document.querySelectorAll(".board-button").forEach((b) => {
+    b.addEventListener("pointerdown", () => selectedButton(b));
+    makeDraggable(b);
+});
+selectedButton(button);
