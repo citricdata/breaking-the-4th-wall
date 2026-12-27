@@ -94,13 +94,13 @@ html, body {
 .canvas > .board-button {
     position: absolute;
 }
-
+/*
 #button2 {
-    /* making sure it doesn't start under the other one */
+    /* making sure it doesn't start under the other one */ /*
     top: 20px;
     left: 20px;
 }
-
+*/
 
 
 /* the header, remove some of the margins under it */

@@ -649,3 +649,12 @@ document.querySelectorAll(".board-button").forEach((b) => {
     b.settings = readControls();
 });
 selectedButton(button);
+
+// make both buttons centered, one just above the other
+document.querySelectorAll(".board-button").forEach((b, i) => {
+    const x = (canvas.clientWidth - b.offsetWidth) /2;
+    const y = (canvas.clientHeight - b.offsetHeight) / 2;
+    const nudge = i === 0 ? -30 : 30; // first one up, second one down
+
+    moveButton(b, x, y + nudge);
+})
