@@ -34,6 +34,8 @@ widthSlider.addEventListener('input', async () => {
     widthDisplay.value = width;
     button.style.width = `${width}px`;
     resizeText();
+    // save to storage -- not needed now due to controls functions
+    // button.settings.width = width;
 });
 // take input from the display instead
 widthDisplay.addEventListener('change', async () => {
@@ -519,6 +521,7 @@ resetButton.addEventListener('click', () => {
     button.classList.toggle("shadow-off", !shadowCheckbox.checked);
 
     resizeText();
+    saveControls();
 });
 
 
@@ -598,9 +601,51 @@ function selectedButton(clicked) {
 
     // add selected to the new button
     button.classList.add("selected");
+
+    // load all the values from the button into the options
+    loadControls(button.settings);
 }
+
+// in theory we would have to do like 20 different of these settings individually
+// there must be a way to store everything
+// al the controls
+const controls = document.querySelectorAll(".options input, .options select");
+
+function readControls() {
+    // automate filling up settings
+    const settings = {};
+    controls.forEach((c) => {
+        settings[c.id] = c.type === "checkbox" ? c.checked : c.value;
+    });
+    return settings;
+}
+
+function loadControls(settings) {
+    controls.forEach((c) => {
+        if (c.type === "checkbox") {
+            c.checked = settings[c.id];
+        } else {
+            c.value = settings[c.id];
+        }
+
+        // hex label right after each color picker so...
+        if (c.type === "color") c.nextElementSibling.textContent = c.value;
+    });
+}
+
+function saveControls() {
+    button.settings = readControls();
+}
+
+// events from every control go to .options
+const options = document.querySelector(".options");
+options.addEventListener("input", saveControls);
+options.addEventListener("change", saveControls);
+
+
 document.querySelectorAll(".board-button").forEach((b) => {
     b.addEventListener("pointerdown", () => selectedButton(b));
     makeDraggable(b);
+    b.settings = readControls();
 });
 selectedButton(button);

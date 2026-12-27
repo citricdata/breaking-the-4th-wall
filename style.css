@@ -212,6 +212,7 @@ html, body {
 
 .board-button.selected {
     outline: 5px solid rgb(84, 163, 236);
+    z-index: 10;
 }
 
 /* import font button font = courier new */
