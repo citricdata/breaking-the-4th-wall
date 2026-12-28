@@ -656,5 +656,10 @@ document.querySelectorAll(".board-button").forEach((b, i) => {
     const y = (canvas.clientHeight - b.offsetHeight) / 2;
     const nudge = i === 0 ? -30 : 30; // first one up, second one down
 
+    // find the number of elements
+    const num = document.querySelectorAll(".board-button").length;
+    if (num === 0 || num === 1) {
+        nudge = 0;
+    }
     moveButton(b, x, y + nudge);
 })
