@@ -537,8 +537,34 @@ resetButton.addEventListener('click', () => {
 
 
 
+/* MULTI BUTTON FEATURES */
+// function to give a button everything it needs
+function initFeatures(btn) {
+    // gets all the css stuff, mostly, if it's in the class
+    // add to the class
+    btn.classList.add('board-button');
+    btn.classList.add('shadow-off');
 
+    btn.textContent = "Click Me!";
 
+    btn.addEventListener("pointerdown", () => selectedButton(btn));
+    makeDraggable(btn);
+
+    
+    btn.settings = {...initSettings}; // fresh object w/ same values
+}
+
+// add a new button with the listener
+let addButton = document.getElementById("add-button");
+const canvas = document.querySelector(".canvas");
+addButton.addEventListener('click', () => {
+    const newBut = document.createElement('button');
+    initFeatures(newBut);
+    canvas.appendChild(newBut);
+    selectedButton(newBut); // make it the selected one
+    resizeText();
+    
+})
 
 /* DRAGGABILITY FUNCTIONALITY */
 function makeDraggable(b){
@@ -570,7 +596,6 @@ function makeDraggable(b){
 
 // the move button function has to be able to keep everything inside too.
 // and we need to build functionality in the case that it's against the border and is changed
-const canvas = document.querySelector(".canvas");
 const EDGE = 3; // kepe square corners clear of the canvas' rounded ones
 
 // change: adding b, now it takes in which button to move
@@ -642,11 +667,11 @@ const options = document.querySelector(".options");
 options.addEventListener("input", saveControls);
 options.addEventListener("change", saveControls);
 
+// intiial settings
+const initSettings = readControls();
 
 document.querySelectorAll(".board-button").forEach((b) => {
-    b.addEventListener("pointerdown", () => selectedButton(b));
-    makeDraggable(b);
-    b.settings = readControls();
+    initFeatures(b);
 });
 selectedButton(button);
 
@@ -654,7 +679,7 @@ selectedButton(button);
 document.querySelectorAll(".board-button").forEach((b, i) => {
     const x = (canvas.clientWidth - b.offsetWidth) /2;
     const y = (canvas.clientHeight - b.offsetHeight) / 2;
-    const nudge = i === 0 ? -30 : 30; // first one up, second one down
+    let nudge = i === 0 ? -30 : 30; // first one up, second one down
 
     // find the number of elements
     const num = document.querySelectorAll(".board-button").length;
