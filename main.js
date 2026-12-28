@@ -564,7 +564,42 @@ addButton.addEventListener('click', () => {
     selectedButton(newBut); // make it the selected one
     resizeText();
     
-})
+});
+
+// delete button listener
+let deleteButton = document.getElementById("remove-button");
+deleteButton.addEventListener('click', () => {
+
+    // nothing to delete if current button is gone
+    if (!button.isConnected) return;
+
+    button.remove();
+
+    // find what's left
+    const next = document.querySelector(".board-button");
+    if (next) selectedButton(next);
+
+    // removed less optimized and not working code
+    /*
+    // get the currently selected button
+    let delBut = null;
+    const fullCanvas = document.querySelectorAll(".board-button");
+    for (const item of fullCanvas) {
+        if (item.classList.contains("selected")) {
+            delBut = item;
+        }
+    }
+
+    // select a different button, the first one in the list
+    const newCanvas = document.querySelectorAll(".board-button");
+    if (newCanvas.length !== 0) {
+        delBut.remove(); // delete
+        selectedButton(newCanvas[0]);
+    } else {
+        delBut.remove();
+    }
+    */
+});
 
 /* DRAGGABILITY FUNCTIONALITY */
 function makeDraggable(b){
