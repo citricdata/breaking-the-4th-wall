@@ -5,6 +5,48 @@ let widthSlider = document.getElementById("width-slider");
 let widthDisplay = document.getElementById("width-display");
 let textInput = document.getElementById("text-input");
 
+// do all the page title animations
+/*
+    cracked button idea:
+    first click: shows the health bar with 9/10 next to it
+    when health becomes 6/10, show first cracked type & "Ouch!"
+    when health becomes 3/10 show second cracked type & "Stop!"
+    if health = 0, then show both cracked types combined and "You Broke It..."
+    Click again, restores to zero
+*/
+let titleButton = document.getElementById("title");
+let clicks = 0;
+titleButton.addEventListener('click', async () => {
+    clicks++;
+    let health = 10 - clicks;
+    // first click, show the health bar
+    if (health === 9) {
+        // show health bar
+    } else if (health === 6) {
+        // first cracked type, "Ouch!"
+        titleButton.textContent = "Ouch!";
+    } else if (health === 3) {
+        // second cracked type, "Stop!"
+        titleButton.textContent = "Stop!";
+    } else if (health === 0) {
+        // both cracked type, "You Broke It..."
+        titleButton.textContent = "You Broke It...";
+    } else if (health === -1) { // means another click to bring it back
+        clicks = 0;
+        health = 10;
+        titleButton.textContent = "Fixing...";
+        // async so it says "Back to Normal" for .5 sec before returning
+        await new Promise(resolve => setTimeout(resolve, 500));
+        titleButton.textContent = "Button Button";
+    }
+});
+
+
+
+
+
+
+
 // stuff to run on load
 resizeText(); // resize font size of text
 
