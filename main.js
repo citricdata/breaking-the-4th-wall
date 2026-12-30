@@ -14,31 +14,56 @@ let textInput = document.getElementById("text-input");
     if health = 0, then show both cracked types combined and "You Broke It..."
     Click again, restores to zero
 */
-let titleButton = document.getElementById("title");
-let clicks = 0;
+let titleButton = document.getElementById("title-button");
+let titleGroup = document.querySelector(".title-group");
+let healthFill = document.getElementById("health-fill");
+let crack1 = document.getElementById("crack-1");
+let crack2 = document.getElementById("crack-2");
+
+let health = 10;
+
+// function to draw what the current health looks like
+function showHealth() {
+    healthFill.style.width = `${health * 10}%`;
+    titleGroup.classList.toggle("damaged", health < 10);
+    crack1.classList.toggle("show", health <= 6);
+    crack2.classList.toggle("show", health <= 3);
+}
+
+let fixing = false; // if currently fixing or not
+
 titleButton.addEventListener('click', async () => {
-    clicks++;
-    let health = 10 - clicks;
-    // first click, show the health bar
-    if (health === 9) {
-        // show health bar
-    } else if (health === 6) {
-        // first cracked type, "Ouch!"
-        titleButton.textContent = "Ouch!";
-    } else if (health === 3) {
-        // second cracked type, "Stop!"
-        titleButton.textContent = "Stop!";
-    } else if (health === 0) {
-        // both cracked type, "You Broke It..."
-        titleButton.textContent = "You Broke It...";
-    } else if (health === -1) { // means another click to bring it back
-        clicks = 0;
+
+    if (fixing) return; //ignore clicks that are mid-repair
+    
+    if (health === 0) {
+        fixing = true;
         health = 10;
         titleButton.textContent = "Fixing...";
-        // async so it says "Back to Normal" for .5 sec before returning
+        crack1.classList.remove("show");
+        crack2.classList.remove("show");
+
+        // slow refill from 0% to 100% while bar is visible
+        healthFill.style.transition = "width .5s linear";
+        healthFill.style.width = "100%";
         await new Promise(resolve => setTimeout(resolve, 500));
+
+        healthFill.style.transition = ""; // back to normal css transition
+
+        showHealth(); // full health, hides the bar
+
+        // async so it says "Back to Normal" for .5 sec before returning
         titleButton.textContent = "Button Button";
+        fixing = false;
+        return; // end here
     }
+
+    health--;
+    showHealth();
+
+    if (health === 6) titleButton.textContent = "Ouch!";
+    if (health === 3) titleButton.textContent = "Stop!";
+    if (health === 0) titleButton.textContent = "You Broke It...";
 });
 
 

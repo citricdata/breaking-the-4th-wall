@@ -9,7 +9,31 @@
 
 <body>
     <div class = "top">
-        <button class = "title" id = "title">Button Button</button>
+        
+        <div class = "title-group">
+            <button class = "title" id = "title-button">Button Button</button>
+
+            <!-- svg crack-1 and crack-2 here -->
+            <svg class = "cracks" viewbox = "0 0 300 40" preserveAspectRatio = "none" aria-hidden = "true">
+                <!-- use polyline https://www.w3schools.com/graphics/svg_polyline.asp -->
+                <g id = "crack-1">
+                    <polyline points = "70,0 78,11 72,18 84,27 80,40"/>
+                    <polyline points = "72,18 58,23 52,31"/>
+                </g>
+                <g id = "crack-2">
+                    <polyline points= "215,0 206,9 218,20 204,30 212,40"/>
+                    <polyline points = "218,19 236,22 244,33"/>
+                    <polyline points = "204,28 188,31"/>
+                </g>
+            </svg>
+
+            <!-- health bar idea -->
+            <div id = "health-container" class = "health-container">
+                <div id = "health-fill" class = "health-fill"></div>
+            </div>
+            
+        </div>
+        
 
         <div class = "choice-group">
             <button class = "choice" id = "add-button" title = "Add Button">+</button>
