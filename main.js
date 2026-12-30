@@ -784,12 +784,35 @@ resetButton.addEventListener('click', () => {
 
 
 
+// needed for everything, our base canvas
+const canvas = document.querySelector(".canvas");
 
 
+/* DUPLICATION FUNCTIONALITY */
+// get the settings of the current selected button
+let dupeButton = document.getElementById("dupe-button");
+dupeButton.addEventListener('click', () => {
+    // nothing if everything is gone
+    if (!button.isConnected) return;
 
+    const source = button; // original button
+    const newBut = document.createElement('button');
+    initFeatures(newBut);
 
+    // copy looks that aren't in initFeatures
+    newBut.style.cssText = source.style.cssText;
+    newBut.textContent = source.textContent;
+    newBut.classList.toggle("shadow-off", source.classList.contains("shadow-off"));
+    // copy the control values
+    newBut.settings = {...source.settings};
 
+    // add to canvas
+    canvas.appendChild(newBut);
 
+    // it would sit on the same place as the old one so we gotta move it
+    moveButton(newBut, source.offsetLeft + 20, source.offsetTop + 20);
+    selectedButton(newBut);
+});
 
 /* MULTI BUTTON FEATURES */
 // function to give a button everything it needs
@@ -810,13 +833,14 @@ function initFeatures(btn) {
 
 // add a new button with the listener
 let addButton = document.getElementById("add-button");
-const canvas = document.querySelector(".canvas");
 addButton.addEventListener('click', () => {
     const newBut = document.createElement('button');
     initFeatures(newBut);
     canvas.appendChild(newBut);
     selectedButton(newBut); // make it the selected one
     resizeText();
+
+    placeButton(newBut, document.querySelectorAll(".board-button").length - 1);
     
 });
 
@@ -965,16 +989,14 @@ document.querySelectorAll(".board-button").forEach((b) => {
 });
 selectedButton(button);
 
-// make both buttons centered, one just above the other
-document.querySelectorAll(".board-button").forEach((b, i) => {
+// center button, down and right by n spots
+function placeButton(b, n) {
     const x = (canvas.clientWidth - b.offsetWidth) /2;
     const y = (canvas.clientHeight - b.offsetHeight) / 2;
-    let nudge = i === 0 ? -30 : 30; // first one up, second one down
+    const nudge = (n % 8) * 10; // start over after 8, to avoid it going flying everywhere
+    moveButton(b, x + nudge, y - nudge); // make it go up instead
+}
 
-    // find the number of elements
-    const num = document.querySelectorAll(".board-button").length;
-    if (num === 0 || num === 1) {
-        nudge = 0;
-    }
-    moveButton(b, x, y + nudge);
-})
+
+// make both buttons centered, one just above the other
+document.querySelectorAll(".board-button").forEach(placeButton);
