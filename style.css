@@ -276,6 +276,13 @@ html, body {
     z-index: 10;
 }
 
+/* for the button linear gradient, make the input width smaller */
+#lin-gradient-value {
+    width: 40px;
+    text-align: right;
+}
+
+
 /* import font button font = courier new */
 #import-btn {
     font-family:'Courier New', Courier, monospace;

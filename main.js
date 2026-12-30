@@ -299,18 +299,117 @@ colorPicker.addEventListener("input", () => {
 
 /* gradient stuff special tech */
 let gradientCheckbox = document.getElementById("gradient-color-checkbox");
+let gradientTypePicker = document.getElementById("gradient-type-picker");
+// special degree option, only available for linear gradient
+let linGradientDegreeInput = document.getElementById("lin-gradient-value");
+let linGradientDegreeLabel = document.getElementById("lin-gradient-label");
+// radial gradient stuff
+let radTypePicker = document.getElementById("rad-type-picker");
+
 let gradientColorPicker1 = document.getElementById("gradient-color-1");
 let gradientColorLabel1 = document.getElementById("gradient-color-label-1");
 let gradientColorPicker2 = document.getElementById("gradient-color-2");
 let gradientColorLabel2 = document.getElementById("gradient-color-label-2");
-let [gradientColorHex1, gradientColorHex2] = "#ffffff"; // storage for the hexes
+// let [gradientColorHex1, gradientColorHex2] = "#ffffff"; // storage for the hexes
+let gradientColorHex1 = "#ffffff";
+let gradientColorHex2 = "#ffffff";
+
+// fill up our gradientTypePicker list
+const gradientTypes = ["Linear", "Radial", "Conic"];
+// loop through each to add to the dropdown
+gradientTypes.forEach(type => {
+    const option = new Option(type);
+    gradientTypePicker.add(option);
+});
+
+// radial type picker
+const gradientRadTypes = ["Ellipse", "Circle"];
+// loop through each
+gradientRadTypes.forEach(type => {
+    const option = new Option(type);
+    radTypePicker.add(option);
+})
+
+// listener for the gradient type, along with our variable for it
+let gradientType = "linear-gradient";
+// variable for the degree
+// works for conic degree too
+let linconGradientDegree = 0;
+gradientTypePicker.addEventListener("change", () => {
+    syncGradient();
+    const raw = gradientTypePicker.value;
+
+    // show only the extra control, simplified
+    linGradientDegreeInput.hidden = raw === "Radial";
+    linGradientDegreeLabel.hidden = raw === "Radial";
+    radTypePicker.hidden = raw !== "Radial";
+
+    // always remember choice, simpler way to transform
+    gradientType = `${raw.toLowerCase()}-gradient`;
+
+    if (gradientCheckbox.checked) setGradient();
+    
+    /*
+    OLD CODE WHICH I DECIDED TO SCRATCH AND CLEAN UP
+
+    // hide stuff regardless of checkbox or not
+    let raw = gradientTypePicker.value;
+    linGradientDegreeInput.hidden = true;
+    linGradientDegreeLabel.hidden = true;
+    radTypePicker.hidden = true;
+    if (raw === "Linear") {
+        linGradientDegreeInput.hidden = false;
+        linGradientDegreeLabel.hidden = false;
+        radTypePicker.hidden = true;
+    } else if (raw === "Radial") {
+        radTypePicker.hidden = false;
+        linGradientDegreeInput.hidden = true;
+        linGradientDegreeLabel.hidden = true;
+    }
+
+    if (gradientCheckbox.checked) {
+        
+        if (raw === "Linear") {
+            gradientType = "linear-gradient";
+            
+            // get degree & clamp between 0 and 360
+            const rawDeg = Number(linGradientDegreeInput.value);
+            linearGradientDegree = Math.max(Math.min(rawDeg, 360), 0);
+            linGradientDegreeInput.value = linearGradientDegree;
+            setGradient(); //reset the gradient with new value
+        } else if (raw === "Conic") {
+            gradientType = "conic-gradient";
+            setGradient(); 
+            
+        } else {
+            gradientType = "radial-gradient";
+            setGradient();
+        }
+    }
+    */
+});
+
+// listener for radial options
+let radType = "Ellipse";
+radTypePicker.addEventListener("change", () => {
+    radType = radTypePicker.value;
+    if (gradientCheckbox.checked) setGradient();
+})
+
+
+// listener for the degree input for lienar
+linGradientDegreeInput.addEventListener('change', () => {
+    const rawVal = Number(linGradientDegreeInput.value);
+    linconGradientDegree = Math.max(Math.min(rawVal, 360), 0);
+    linGradientDegreeInput.value = linconGradientDegree;
+    if (gradientCheckbox.checked) setGradient();
+});
 
 gradientCheckbox.addEventListener('click', () => {
-    let checked = gradientCheckbox.checked;
-    if (checked) {
-        button.style.backgroundImage = `linear-gradient(90deg, ${gradientColorHex1}, ${gradientColorHex2})`;
+    if (gradientCheckbox.checked) {
+        setGradient();
     } else {
-        button.style.backgroundImage = ""; // blank it out
+        setGradient(0);
     }
 
 });
@@ -319,7 +418,7 @@ gradientColorPicker1.addEventListener('input', () => {
     gradientColorHex1 = gradientColorPicker1.value;
     // change
     if (gradientCheckbox.checked) {
-        button.style.backgroundImage = `linear-gradient(90deg, ${gradientColorHex1}, ${gradientColorHex2})`;
+        setGradient();
     }
     // update label
     gradientColorLabel1.textContent = gradientColorHex1;
@@ -329,12 +428,43 @@ gradientColorPicker2.addEventListener('input', () => {
     gradientColorHex2 = gradientColorPicker2.value;
     // change
     if (gradientCheckbox.checked) {
-        button.style.backgroundImage = `linear-gradient(90deg, ${gradientColorHex1}, ${gradientColorHex2})`;
+        setGradient();
     }
     gradientColorLabel2.textContent = gradientColorHex2;
 });
 
 
+// function that sets the gradient
+function setGradient (num) {
+    // blank switch
+    if (num === 0) {
+        button.style.backgroundImage = "";
+        return;
+    }
+    if (gradientType === "linear-gradient") {
+        button.style.backgroundImage = `${gradientType}(${linconGradientDegree}deg, ${gradientColorHex1}, ${gradientColorHex2})`;
+    } else if (gradientType === "radial-gradient") {
+        button.style.backgroundImage = `${gradientType}(${radType}, ${gradientColorHex1}, ${gradientColorHex2})`;
+    } else {
+        button.style.backgroundImage = `${gradientType}(from ${linconGradientDegree}deg, ${gradientColorHex1}, ${gradientColorHex2})`;
+    }
+}
+
+// function to make variables and visible controls match inputs
+function syncGradient() {
+    const raw = gradientTypePicker.value;
+    gradientType = `${raw.toLowerCase()}-gradient`;
+    linconGradientDegree = Number(linGradientDegreeInput.value);
+    radType = radTypePicker.value;
+    gradientColorHex1 = gradientColorPicker1.value;
+    gradientColorHex2 = gradientColorPicker2.value;
+
+    linGradientDegreeInput.hidden = raw === "Radial";
+    linGradientDegreeLabel.hidden = raw === "Radial";
+    radTypePicker.hidden = raw !== "Radial";
+}
+
+// end gradient stuff
 
 
 borderColorPicker.addEventListener("input", () => {
@@ -608,7 +738,7 @@ resetButton.addEventListener('click', () => {
     });
 
     // clear up the three color labels
-    const colorLabels = [shadowColorPickerLabel, colorPickerLabel, borderColorPickerLabel, hoverColorPickerLabel, textColorPickerLabel];
+    const colorLabels = [shadowColorPickerLabel, colorPickerLabel, borderColorPickerLabel, hoverColorPickerLabel, textColorPickerLabel, gradientColorLabel1, gradientColorLabel2];
     for (const label of colorLabels) {
         label.textContent = '';
     }
@@ -621,6 +751,23 @@ resetButton.addEventListener('click', () => {
 
     // hard reset text decor to none
     textDecorPicker.value = "None";
+    { //hiding all the gradient related stuff together
+        // hard reset the gradient dropdown and the variable
+        gradientType = "linear-gradient";
+        gradientTypePicker.value = "Linear";
+        // show the linear stuff
+        linGradientDegreeInput.hidden = false;
+        linGradientDegreeLabel.hidden = false;
+        // clear linear/conic gradient degree var
+        linconGradientDegree = 0;
+        // hard reset gradient colors
+        gradientColorHex1 = "#ffffff";
+        gradientColorHex2 = "#ffffff";
+        // clear radial stuff
+        radType = "Ellipse";
+        radTypePicker.value = "Ellipse";
+        radTypePicker.hidden = true;
+    }
 
     // reset the actual button
     button.removeAttribute("style"); // removes everything that we set in js. css base is untouched.
@@ -798,6 +945,7 @@ function loadControls(settings) {
         // hex label right after each color picker so...
         if (c.type === "color") c.nextElementSibling.textContent = c.value;
     });
+    syncGradient(); // sync the gradients
 }
 
 function saveControls() {
