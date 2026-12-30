@@ -12,22 +12,20 @@ html, body {
     height: 5vh;
     background: linear-gradient(90deg, black, white);
 }
-.title-group {
-    display:flex;
-    align-items: baseline; /* keep all three lined up */
-    margin-left: 15px;
-}
-.title {
-    margin: 0;
+#title {
+    margin-left: 5px;
+    height: 40px;
+    width: auto;
     color: white;
-}
-/* idea for the "he" in title2 to be crossed out */
-#title2 {
-    color: rgb(255,255,255, .5);
-    text-decoration: line-through;
-    text-decoration-color: red;
-}
+    font-size: 35px;
+    font-family:'Courier New', Courier, monospace;
+    text-align: left;
+    font-weight: bold;
 
+    /* make the background gone */
+    background-color: transparent;
+    border-color: transparent;
+}
 
 .choice-group {
     align-self: center;
