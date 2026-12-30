@@ -269,7 +269,7 @@ shadowBlurRadiusDisplay.addEventListener('change', () => {
 // shadow color: using the html native color picker
 // input is live, change isn't
 shadowColorPicker.addEventListener('input', () => {
-    const val = shadowColorPicker.value
+    const val = shadowColorPicker.value;
     // change the shadow
     setShadowVars("--color", val);
     shadowColorPickerLabel.textContent = val;
@@ -296,6 +296,46 @@ colorPicker.addEventListener("input", () => {
     button.style.backgroundColor = val;
     colorPickerLabel.textContent = val;
 });
+
+/* gradient stuff special tech */
+let gradientCheckbox = document.getElementById("gradient-color-checkbox");
+let gradientColorPicker1 = document.getElementById("gradient-color-1");
+let gradientColorLabel1 = document.getElementById("gradient-color-label-1");
+let gradientColorPicker2 = document.getElementById("gradient-color-2");
+let gradientColorLabel2 = document.getElementById("gradient-color-label-2");
+let [gradientColorHex1, gradientColorHex2] = "#ffffff"; // storage for the hexes
+
+gradientCheckbox.addEventListener('click', () => {
+    let checked = gradientCheckbox.checked;
+    if (checked) {
+        button.style.backgroundImage = `linear-gradient(90deg, ${gradientColorHex1}, ${gradientColorHex2})`;
+    } else {
+        button.style.backgroundImage = ""; // blank it out
+    }
+
+});
+
+gradientColorPicker1.addEventListener('input', () => {
+    gradientColorHex1 = gradientColorPicker1.value;
+    // change
+    if (gradientCheckbox.checked) {
+        button.style.backgroundImage = `linear-gradient(90deg, ${gradientColorHex1}, ${gradientColorHex2})`;
+    }
+    // update label
+    gradientColorLabel1.textContent = gradientColorHex1;
+});
+
+gradientColorPicker2.addEventListener('input', () => {
+    gradientColorHex2 = gradientColorPicker2.value;
+    // change
+    if (gradientCheckbox.checked) {
+        button.style.backgroundImage = `linear-gradient(90deg, ${gradientColorHex1}, ${gradientColorHex2})`;
+    }
+    gradientColorLabel2.textContent = gradientColorHex2;
+});
+
+
+
 
 borderColorPicker.addEventListener("input", () => {
     const val = borderColorPicker.value;
