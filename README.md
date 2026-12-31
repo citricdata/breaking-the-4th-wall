@@ -11,9 +11,9 @@ Ultimately, the program is a fun way to experiment with CSS so you know what cha
 
 ### Screenshots
 Cool Buttons!
-![alt text](assets\image.png)
+![alt text](assets/image.png)
 Customize!
-![alt text](assets\image-1.png)
+![alt text](assets/image-1.png)
 
 ## Getting Started
 ### Dependencies
