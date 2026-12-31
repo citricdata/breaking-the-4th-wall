@@ -663,6 +663,8 @@ letterSpacingDisplay.addEventListener('change', () => {
     // clamp
     const val = Math.max(Math.min(rawVal, Number(letterSpacingSlider.max)), Number(letterSpacingSlider.min));
     letterSpacingSlider.value = val;
+    letterSpacingDisplay.value = val;
+    button.style.letterSpacing = `${val}em`;
     resizeText();
 })
 
