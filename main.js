@@ -627,8 +627,25 @@ textDecorPicker.addEventListener('change', () => {
     } else {
         button.style.textDecoration = "underline overline"; // proper syntax version
     }
-})
+});
 
+// text align picker
+// options - center, left, right, justify
+const textAlignOptions = ["Center", "Left", "Right", "Justify"];
+let textAlignPicker = document.getElementById("text-align-picker");
+textAlignOptions.forEach(align => {
+    const option = new Option(align);
+    textAlignPicker.add(option);
+});
+
+// set initial
+textAlignPicker.value = "Center";
+button.style.textAlign = "Center";
+
+textAlignPicker.addEventListener('change', () => {
+    // straightforward, assign the value
+    button.style.textAlign = textAlignPicker.value;
+});
 
 
 
@@ -748,6 +765,9 @@ resetButton.addEventListener('click', () => {
 
     // hard reset transform to No Change
     fontTransformPicker.value = "No Change";
+
+    // hard reset align text to Center
+    textAlignPicker.value = "Center";
 
     // hard reset text decor to none
     textDecorPicker.value = "None";
