@@ -645,7 +645,30 @@ button.style.textAlign = "Center";
 textAlignPicker.addEventListener('change', () => {
     // straightforward, assign the value
     button.style.textAlign = textAlignPicker.value;
+    resizeText();
 });
+
+// letter spacing
+let letterSpacingSlider = document.getElementById("letter-spacing-slider");
+let letterSpacingDisplay = document.getElementById("letter-spacing-display");
+
+letterSpacingSlider.addEventListener('input', () => {
+    const val = Number(letterSpacingSlider.value);
+    button.style.letterSpacing = `${val}em`;
+    letterSpacingDisplay.value = val;
+    resizeText();
+});
+letterSpacingDisplay.addEventListener('change', () => {
+    const rawVal = Number(letterSpacingDisplay.value);
+    // clamp
+    const val = Math.max(Math.min(rawVal, Number(letterSpacingSlider.max)), Number(letterSpacingSlider.min));
+    letterSpacingSlider.value = val;
+    resizeText();
+})
+
+
+
+
 
 
 
